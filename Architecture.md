@@ -63,11 +63,13 @@ Over time, an antenna positioning error increases. To eliminate this, calibratio
  - Latitude & Longitude of the GS
 The ground station needs to know its location to be able to estimate the passes.
 
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/configuration.png" width="100%" height="100%">
-
 2. GNU Radio configuration file
 
 This one is configured personally for each pass and includes the configuration of the modulation used, Remote Agent target port for the inbound data, baud rate, bandwidth, etc. Created by the GSC, used by the GNU Radio flowgraph.
+
+This is explained on the figure below:
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/configuration.png" width="40%" height="40%">
 
 ### GSC Actions
 
@@ -94,7 +96,7 @@ The notification system allows you to configure sending of the results of the ob
 
 ### Monitoring
 
-For the mission control center, understanding the current status of the available hardware is a question of utmost importance. The statistics is available through a JSON /GET /status request.
+For the mission control center, understanding the current status of the available hardware is a question of utmost importance. The statistic is available through a JSON /GET /status request.
 
 The collecting statistics include:
  * Amount of satellites scheduled
