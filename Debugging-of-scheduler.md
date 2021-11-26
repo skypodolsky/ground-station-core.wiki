@@ -5,4 +5,4 @@ A so-called ‘time travel’ approach was implemented. By ‘time travel’ a v
 
 The first case makes it possible to simulate the next satellite: this is important to verify that the antenna positioning system and SDR recording works properly. The second one was useful to estimate the scheduling for a bigger time scale.
 
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/debugging.png" width="40%" height="40%">
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/debugging.png" width="50%" height="50%">
