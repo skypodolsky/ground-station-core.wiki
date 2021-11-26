@@ -1,3 +1,5 @@
+### Digital satellites
+
 More than 300+ passes of satellites with different modulations have been received at the International Space University (ISU) Ground Station. Those included:
 
  - FUNCUBE-1
@@ -12,3 +14,13 @@ It was possible to compare the ISU GS performance with other ground stations. Fo
 
 
 
+### Analog satellites
+
+##### Western Europe from the NOAA 18 satellite on 30 Mar 2021, multispectral analysis instrument
+<img src="img/results_1.jpg" width="50%" height="50%">
+
+##### Northern Sahara and Italy in Map Colored in Infrared (MCIR), NOAA-18, 5 Apr 2021
+<img src="img/results_2.jpg" width="50%" height="50%">
+
+##### France as seen from the NOAA 18 satellite on 6 Apr 2021, multispectral analysis instrument
+<img src="img/results_3.jpg" width="50%" height="50%">
