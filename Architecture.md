@@ -1,6 +1,6 @@
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/arch.jpg" width="50%" height="50%">
 
-## Main software structure
+### Main concept
 The main concept of the GSC is based on core architecture, which means that all main features are provided by a functional core block, in which all interaction with other utilities is strictly defined. The architecture is portable, which means that it can be moved without almost any changes to other Linux-based platforms (f.e., Raspberry PI, Debian, Ubuntu, Mint, etc). The product is written in C and compiled with CMake.
 
 The architecture consists of the following subsystems:
