@@ -16,7 +16,7 @@ It was possible to compare the ISU GS performance with other ground stations. Fo
 
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/nayif-1-asib.png" width="100%" height="100%">
 
-The monitoring of the ground segment is also very important - without ground segment anything else is impossible. For example, to ensure that the antenna subsystem is operating properly on the ISU GS side, an additional widget was created to display relevant antenna positions. This was also used as a demonstration of the Leanspace architecture for customers.
+The monitoring of the ground segment is also very important - without ground segment anything else is impossible. For example, to ensure that the antenna subsystem is operating properly on the ISU GS side, an additional widget was created to display relevant antenna positions.
 
 ### FUNCUBE-1 EPS subsystem
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/funcube-1-bob.png" width="100%" height="100%">
