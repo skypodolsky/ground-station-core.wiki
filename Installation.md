@@ -1,5 +1,3 @@
-# Installation (Debian/Ubuntu)
-
 1. Install libpredict:
 ```
 git clone https://github.com/la1k/libpredict.git
