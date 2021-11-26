@@ -58,7 +58,7 @@ log_file = "dump.log"
 command-script = "/home/stanislavb/isu_ground_station/command_handler.py"
 ```
 
-### Start GSC:
+### Start GSC
 
 ```
 screen -L -Logfile gsc_logs.txt ./gsc
