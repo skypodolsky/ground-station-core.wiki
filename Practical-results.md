@@ -18,26 +18,26 @@ It was possible to compare the ISU GS performance with other ground stations. Fo
 
 The monitoring of the ground segment is also very important - without ground segment anything else is impossible. For example, to ensure that the antenna subsystem is operating properly on the ISU GS side, an additional widget was created to display relevant antenna positions. This was also used as a demonstration of the Leanspace architecture for customers.
 
-
-### Antenna status
-
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/antenna-position.png" width="100%" height="100%">
-
-Other widgets are used to monitor the state of the ground station, the number of satellites tracked (for each frequency band), the number of preempted satellites, and other metrics:
-
-### Monitoring: statistics
-
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/ground-station-statistics.png" width="100%" height="100%">
-
-### Monitoring: status
-
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/isu-gs-status-progress.png" width="100%" height="100%">
-
 ### FUNCUBE-1 EPS subsystem
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/funcube-1-bob.png" width="100%" height="100%">
 
 ### FUNCUBE-1 user messages
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/funcube-1-messages.png" width="100%" height="100%">
+
+### ISU GS antenna status
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/antenna-position.png" width="100%" height="100%">
+
+Other widgets are used to monitor the state of the ground station, the number of satellites tracked (for each frequency band), the number of preempted satellites, and other metrics:
+
+### ISU GS monitoring: statistics
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/ground-station-statistics.png" width="100%" height="100%">
+
+### ISU GS monitoring: status
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/isu-gs-status-progress.png" width="100%" height="100%">
+
 
 # Analog satellites
 
