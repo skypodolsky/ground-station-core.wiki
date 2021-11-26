@@ -41,11 +41,11 @@ Deframers:
 - GOMSpace AX100 (Reed-Solomon)
 - GOMSpace AX100 (ASM + Golay)
     
-The doppler correction is external, using xmlrpc protocol.
+The Doppler correction is external, using XML-RPC protocol.
 
 ### Doppler shift correction
 
-Interaction with the GSC is implemented with the help of XML-RPC protocol, which is a commonly used Remote Procedure Call (RPC) method in this kind of task and which functionality is supported by GNU Radio. The basic structure of the XML-RPC protocol is straightforward. There are two instances engaged: the sender, which requests the command, and the receiver, which executes it and sends the reply back. By using a special Extensible Markup Language (XML) format, the sender specifies the name of a procedure to execute, all the arguments needed and sends an Hypertext Transfer Protocol (HTTP) request to a specific IP address and port. Receiving this packet, the receiver looks for such a procedure, checks the presence and types of the arguments passed and gives control to this procedure. Afterward, the result is sent back with the same HTTP reply, including the status code of the procedure.
+Interaction with the GSC is implemented with the help of XML-RPC protocol, which is a commonly used Remote Procedure Call (RPC) method in this kind of task and which functionality is supported by GNU Radio. The basic structure of the XML-RPC protocol is straightforward. There are two instances engaged: the sender, which requests the command, and the receiver, which executes it and sends the reply back. By using a special Extensible Markup Language (XML) format, the sender specifies the name of a procedure to execute, all the arguments needed and sends a Hypertext Transfer Protocol (HTTP) request to a specific IP address and port. Receiving this packet, the receiver looks for such a procedure, checks the presence and types of the arguments passed, and gives control to this procedure. Afterward, the result is sent back with the same HTTP reply, including the status code of the procedure.
 
 ### Configuration
 
@@ -62,6 +62,8 @@ Parameters of the SDR that are used to improve the quality of reception and usua
 Over time, an antenna positioning error increases. To eliminate this, calibration is used. The ‘calibrate’ parameter specifies the number of passes, after which the new calibration should take place.
  - Latitude & Longitude of the GS
 The ground station needs to know its location to be able to estimate the passes.
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/configuration.png" width="100%" height="100%">
 
 2. GNU Radio configuration file
 
@@ -88,5 +90,57 @@ The antenna selection command communicates with the RF Antenna Switch module. Th
 
 The notification system allows you to configure sending of the results of the observations. The letters contain the attachment of the recent data:
 
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/notification.png" width="50%" height="50%">
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/notification.png" width="30%" height="30%">
+
+### Monitoring
+
+For the mission control center, understanding the current status of the available hardware is a question of utmost importance. The statistics is available through a JSON /GET /status request.
+
+The collecting statistics include:
+ * Amount of satellites scheduled
+ * Amount of satellites tracked
+   * Overall
+   * In the VHF frequency band
+   * In the UHF frequency band
+
+ * Amount of satellites preempted (how many intersected satellites was rescheduled - the measure of overload of a ground station)
+ * What is the current azimuth and elevation of the GS
+ * Text and the corresponding numeric state that can be one of:
+   * ‘Not set up’
+   * ‘Waiting’
+   * ‘Calibrating’
+   * ‘Parking’
+   * ‘Tracking’
+ * The name of the nearest satellite approaching
+ * The next AOS of the nearest satellite approaching
+ * Current progress - what percentage of the pass has been elapsed (if the GS is being in the ‘tracking’ state at the moment)
+ * The uptime (constantly increasing time of operation)
+
+### API
+
+The API of the GSC has changed since the time of the Individual Report. In addition to /observation and /calibration, the new calls GET /antenna & POST /antenna have been added. These calls make it possible to send the commands to move the antenna or read its current position. This was done to demonstrate a practical application of Leanspace’s Commands subsystem for customers. The presentation scenario was to send a command to the ISU GS and to see the antenna moving in real-time (as the reader may remember, this is possible due to the web camera on the rooftop of the ISU).
+
+ * GET /observation
+
+Get a state of all satellites scheduled: their AOS, LOS, date and exact time of the pass, the actual elevation over the horizon
+
+ * POST /observation
+
+Schedule a satellite with specific parameters
+
+ * POST /calibration
+
+Force trigger of calibration. Used to remove the aggregated error of the antenna rotators
+
+ * GET /status
+
+Current status of the entire ground station. Includes statistics of the operation, state, and the next satellite’s pass. If the pass is in progress, it also sends a percentage of the completed tracking.
+
+ * GET /antenna
+
+Obtain current antenna position for both azimuth and elevation planes
+
+ * POST /antenna
+
+Move the antenna to a specified position. Azimuth and elevation are required.
 
