@@ -1,4 +1,3 @@
-# Architecture
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/arch.jpg" width="50%" height="50%">
 
 ## Main software structure
