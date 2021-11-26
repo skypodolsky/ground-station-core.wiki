@@ -1,4 +1,4 @@
-1. Install libpredict:
+### Install libpredict:
 ```
 git clone https://github.com/la1k/libpredict.git
 cd libpredict
@@ -8,16 +8,16 @@ cmake ..
 sudo make install
 ```
 
-2. Install prerequisites:
+### Install prerequisites:
 ```
 sudo apt-get install cmake gcc make predict libjson-c-dev hamlib-utils libxmlrpc-core-c3-dev libconfig-dev python3
 ```
 
-3. Install gr-satellites:
+### Install gr-satellites:
 
 https://gr-satellites.readthedocs.io/en/latest/installation.html
 
-4. Install GSC:
+### Install GSC:
 ```
 git clone https://github.com/skypodolsky/isu_ground_station.git
 cd isu_ground_station
