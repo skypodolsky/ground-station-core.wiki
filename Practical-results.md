@@ -41,11 +41,11 @@ Other widgets are used to monitor the state of the ground station, the number of
 
 # Analog satellites
 
-### Western Europe from the NOAA 18 satellite on 30 Mar 2021, multispectral analysis instrument
+### Western Europe from the NOAA-18 satellite on 30 Mar 2021, multispectral analysis instrument
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/results_1.jpg" width="50%" height="50%">
 
 ### Northern Sahara and Italy in Map Colored in Infrared (MCIR), NOAA-18, 5 Apr 2021
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/results_2.jpg" width="50%" height="50%">
 
-### France as seen from the NOAA 18 satellite on 6 Apr 2021, multispectral analysis instrument
+### France as seen from the NOAA-18 satellite on 6 Apr 2021, multispectral analysis instrument
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/results_3.jpg" width="50%" height="50%">
