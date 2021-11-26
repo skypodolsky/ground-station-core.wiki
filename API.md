@@ -6,6 +6,8 @@ Get a state of all satellites scheduled: their AOS, LOS, date and exact time of 
 
  * POST /observation
 
+Schedule a satellite with specific parameters
+
 ```
 {                              
     "observation": {                   
@@ -105,7 +107,49 @@ Get a state of all satellites scheduled: their AOS, LOS, date and exact time of 
 }
 ```
 
-Schedule a satellite with specific parameters
+The typical response is:
+
+```
+{
+    "satellite": [
+        {
+            "name": "NOAA 19",
+            "max elevation": 73.413566589355469,
+            "frequency": 137100000,
+            "AOS": "25 November 2021 - 07:08AM GMT",
+            "LOS": "25 November 2021 - 07:24AM GMT"
+        },
+        {
+            "name": "NOAA 18",
+            "max elevation": 42.980155944824219,
+            "frequency": 137912500,
+            "AOS": "25 November 2021 - 09:21AM GMT",
+            "LOS": "25 November 2021 - 09:37AM GMT"
+        },
+        {
+            "name": "NOAA 15",
+            "max elevation": 30.966672897338867,
+            "frequency": 137620000,
+            "AOS": "25 November 2021 - 06:31AM GMT",
+            "LOS": "25 November 2021 - 06:45AM GMT"
+        },
+        {
+            "name": "NAYIF-1",
+            "max elevation": 69.686317443847656,
+            "frequency": 145940000,
+            "AOS": "25 November 2021 - 09:45AM GMT",
+            "LOS": "25 November 2021 - 09:57AM GMT"
+        },
+        {
+            "name": "FUNCUBE-1",
+            "max elevation": 55.217613220214844,
+            "frequency": 145935000,
+            "AOS": "25 November 2021 - 03:48AM GMT",
+            "LOS": "25 November 2021 - 04:01AM GMT"
+        }
+    ]
+}
+```
 
  * POST /calibration
 
@@ -121,6 +165,27 @@ Schedule a satellite with specific parameters
 Force trigger of calibration. Used to remove the aggregated error of the antenna rotators
 
  * GET /status
+
+The typical response is:
+
+```
+{
+    "status": {
+        "uptime": 0,
+        "satellites_scheduled": 5,
+        "satellites_tracked": 0,
+        "satellites_preempted": 0,
+        "satellites_vhf": 0,
+        "satellites_uhf": 0,
+        "azimuth": 139.60000610351562,
+        "elevation": 0.60000002384185791,
+        "satellite_next_aos": "26 November 2021 - 09:31PM GMT",
+        "satellite_next_name": "NAYIF-1",
+        "state_code": 0,
+        "state": "waiting"
+    }
+}
+```
 
 Current status of the entire ground station. Includes statistics of the operation, state, and the next satellite’s pass. If the pass is in progress, it also sends a percentage of the completed tracking.
 
