@@ -80,10 +80,16 @@ The project supports all common software-defined radios (SDR), including HackRF 
 
 ##### What if my antenna is fixed?
 
-Right now this is not supported, but hopefully will be added soon.
+Just because initially the author had antenna rotators, right now fixed antennas are not supported, but hopefully, this feature will be added soon.
 
 ##### I am a commercial ground station provider, can I integrate your solution?
 
-Yes. This was done recently with one of the pioneering companies in the GSaaS domain, Leanspace SAS, which endorsed the creation of the GNU Radio flowgraph for the solution.
+Yes. This was done recently with one of the pioneering companies in the GSaaS domain, Leanspace SAS, which endorsed the creation of the GNU Radio flowgraph for the solution. Refer to the 'Architecture' chapter of this wiki to find more information.
 
-[in progress]
+##### How flexible is it? What I can change? 
+
+According to your purposes, you can modify the GNU Radio flowgraph to change digital signal processing. You can also replace controllers/SDR, and change the topology of the system. For example, you may have antenna rotators managed by one PC (f.e., Raspberry PI), and have your GSC server on the other machine. Of course, you can combine them.
+
+##### What are the constraints?
+
+Your hardware antenna rotator must be compatible with one within the list above. Also, uplink traffic is not handled at the moment and its support will be added soon. Geostationary satellites are not supported as they can't be scheduled. The bandwidth and sampling rate are constrained by your SDR.
