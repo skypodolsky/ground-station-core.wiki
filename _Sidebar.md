@@ -1,1 +1,1 @@
- Detailed information above^
+ Detailed information above
