@@ -1,8 +1,12 @@
 The API of the GSC has changed since the time of the Individual Report. In addition to /observation and /calibration, the new calls GET /antenna & POST /antenna have been added. These calls make it possible to send the commands to move the antenna or read its current position. This was done to demonstrate a practical application of Leanspace’s Commands subsystem for customers. The presentation scenario was to send a command to the ISU GS and to see the antenna moving in real-time (as the reader may remember, this is possible due to the web camera on the rooftop of the ISU).
 
+***
+
 ##### GET /observation
 
 Get a state of all satellites scheduled: their AOS, LOS, date and exact time of the pass, the actual elevation over the horizon
+
+***
 
 ##### POST /observation
 
@@ -151,6 +155,8 @@ The typical response is:
 }
 ```
 
+***
+
 ##### POST /calibration
 
 ```
@@ -163,6 +169,8 @@ The typical response is:
 ```
 
 Force trigger of calibration. Used to remove the aggregated error of the antenna rotators
+
+***
 
 ##### GET /status
 
@@ -189,9 +197,13 @@ The typical response is:
 
 Current status of the entire ground station. Includes statistics of the operation, state, and the next satellite’s pass. If the pass is in progress, it also sends a percentage of the completed tracking.
 
+***
+
 ##### GET /antenna
 
 Obtain current antenna position for both azimuth and elevation planes
+
+***
 
 ##### POST /antenna
 
