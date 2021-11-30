@@ -1,6 +1,9 @@
-<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/arch.jpg" width="50%" height="50%">
+***
 
 ### Main concept
+
+<img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/arch.jpg" width="50%" height="50%">
+
 The main concept of the GSC is based on core architecture, which means that all main features are provided by a functional core block, in which all interaction with other utilities is strictly defined. The architecture is portable, which means that it can be moved without almost any changes to other Linux-based platforms (f.e., Raspberry PI, Debian, Ubuntu, Mint, etc). The product is written in C and compiled with CMake.
 
 The architecture consists of the following subsystems:
@@ -14,6 +17,8 @@ The architecture consists of the following subsystems:
 
 
 Antenna rotators’ controllers are programmed by `rotctld` daemon. It is a part of Hamlib library, which is widely used as a software controlling unit for ground stations all around the world. It is a standard Linux-based utility that supports a lot of controllers of antenna rotators. Widely used for numerous prediction programs like GPredict, libpredict library for orbit prediction has found an application in this project too. The system is configured from a config file (all static variables, f.e., latitude, longitude, azimuth offset compensation, etc.) and via network requests (dynamic configuration, f.e., configuration for tracking). GSC uses a network server to process JSON configuration requests. To provide a reliable solution, libev library for network events handling has been integrated. Last but not least, `libjson-c`, a C-based library for parsing JSON requests, has also been chosen as a lightweight JSON parsing library.
+
+***
 
 ### GNU Radio flowgraph
 
@@ -42,9 +47,13 @@ Deframers:
     
 The Doppler correction is external, using XML-RPC protocol.
 
+***
+
 ### Doppler shift correction
 
 Interaction with the GSC is implemented with the help of XML-RPC protocol, which is a commonly used Remote Procedure Call (RPC) method in this kind of task and which functionality is supported by GNU Radio. The basic structure of the XML-RPC protocol is straightforward. There are two instances engaged: the sender, which requests the command, and the receiver, which executes it and sends the reply back. By using a special Extensible Markup Language (XML) format, the sender specifies the name of a procedure to execute, all the arguments needed and sends a Hypertext Transfer Protocol (HTTP) request to a specific IP address and port. Receiving this packet, the receiver looks for such a procedure, checks the presence and types of the arguments passed, and gives control to this procedure. Afterward, the result is sent back with the same HTTP reply, including the status code of the procedure.
+
+***
 
 ### Configuration
 
@@ -70,6 +79,8 @@ This is explained on the figure below:
 
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/configuration.png" width="40%" height="40%">
 
+***
+
 ### GSC Actions
 
 During the operation of the ground station, there are some actions to take at the beginning of the tracking and the end of it. In the scope of this project, those actions are called ‘pre-action’ and ‘post-action’ correspondingly. They are briefly described below:
@@ -87,11 +98,15 @@ The relevant actions are called from the GSC before the start or before the end 
 
 The antenna selection command communicates with the RF Antenna Switch module. The implemented communication involves the USB to UART connection and the transmission of the antenna identifier to the device. The firmware processes the request and selects the antenna. When it’s done, a confirmation message from the board is sent.
 
+***
+
 ### Notification system
 
 The notification system allows you to configure sending of the results of the observations. The letters contain the attachment of the recent data:
 
 <img src="https://github.com/skypodolsky/ground-station-core/blob/develop/img/notification.png" width="30%" height="30%">
+
+***
 
 ### Monitoring
 
